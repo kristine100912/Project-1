@@ -1,0 +1,114 @@
+---
+title: ""
+description: |
+  I am exploring elecctoral participatin ad inequaity in the uk. Using ofifcial UK eections data, I cleaned and aggregated constituency-level information, and looked at how cosituency size and turnout pattern vary across England, Scotland, Wales and Northerand Ireland.This helped me understand how differences in consituency size and turnout can relate to unequal influence and participation in the political scene.
+ 
+knitr::opts_chunk$set(
+  echo = TRUE,
+  warning = FALSE,
+  message = FALSE,
+  fig.width = 8,
+  fig.height = 5
+)
+library(tidyverse)
+library(ggplot2)
+library(patchwork)
+
+colorize <- function(x, color) {
+  if (knitr::is_latex_output()) {
+    sprintf("\\textcolor{%s}{%s}", color, x)
+  } else if (knitr::is_html_output()) {
+    sprintf("<span style='color: %s;'>%s</span>", color,
+      x)
+  } else x
+}
+
+# uk <- read_csv("uk_election_data.csv")
+uk_csv <- "https://electionresults.parliament.uk/general-elections/6/candidacies.csv"
+uk_raw <- readr::read_csv(uk_csv, show_col_types = FALSE)
+names(uk_raw) <- names(uk_raw) %>% tolower() %>% str_replace_all("\\s+", "_")
+
+
+# Clean the data(keeping only the rows from the main election)
+uk1 <- uk_raw %>%
+  filter(!`election_is_by-election`)
+#keep only relevant variables and rename the column names
+uk2 <- uk1 %>%
+  select(
+    constituency = constituency_name,
+    country      = country_name,
+    valid_votes  = candidate_vote_count,
+    electorate   = electorate
+  )
+#grouping the variables based on constituency by country
+uk3 <- uk2 %>%
+  group_by(country, constituency) %>%
+  summarise(
+    valid_votes = sum(valid_votes, na.rm = TRUE),
+    electorate  = max(electorate, na.rm = TRUE),
+    .groups = "drop"
+  )
+
+uk <- uk3 %>%
+  mutate(turnout_registered = 100 * valid_votes / electorate) %>% #precentage of registered voters 
+  filter(is.finite(turnout_registered), electorate > 0)#removing the missing variables
+
+# Quick check of the data
+glimpse(uk)
+
+smallest <- uk %>% 
+  arrange(valid_votes) %>% 
+  slice_head(n = 5) %>%
+  select(constituency, country, valid_votes, turnout_registered)
+smallest
+
+largest <- uk %>% 
+  arrange(desc(valid_votes)) %>%  
+  slice_head(n = 5) %>%
+  select(constituency, country, valid_votes, turnout_registered)
+largest
+
+
+biggest_value <- max(uk$valid_votes,  na.rm = TRUE) 
+smallest_value <- min(uk$valid_votes,  na.rm = TRUE)
+ratio <- biggest_value / smallest_value
+ratio
+ max(uk$valid_votes,  na.rm = TRUE) - min(uk$valid_votes,  na.rm = TRUE)
+ var(uk$valid_votes,  na.rm = TRUE)
+
+  #plot
+  overall_mean <- mean(uk$valid_votes)
+  ggplot(uk,aes(x = valid_votes, colour = country))+
+  geom_freqpoly(bins = 30, linewidth = 1)+
+  geom_vline(
+  xintercept = overall_mean,
+  color = "red",
+  linetype = "dashed",
+  linewidth = 1)+
+  labs(
+  title = "Constituency Size by Country",
+  x = "Valid Votes",
+  y = "Count")+
+  theme_minimal()
+  view()
+  
+The first part of the code shows how I cleaned the raw election data into a constituency label asset, keeping only the main election and creating a measure of turnout as valid voted divided by electorate. I then grouped by country and constituency to make comparison across UK.The visualization highlights how turnout is not even distrusted: most constituencies fall into the "high" category, put the pattern differs across countries.This is relevant because turnout levels shape whose prefrencees are most represeted in election outcoe, and unequal turnot can reinfor politicl inequaity.
+
+author:
+  - name: Unknown
+date: 2026-02-16
+output:
+  distill::distill_article:
+    self_contained: false
+---
+
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = FALSE)
+```
+
+Distill is a publication format for scientific and technical writing, native to the web.
+
+Learn more about using Distill at <https://rstudio.github.io/distill>.
+
+

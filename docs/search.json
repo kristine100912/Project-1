@@ -1,0 +1,20 @@
+{
+  "articles": [
+    {
+      "path": "about.html",
+      "title": "Kristine Berechet",
+      "author": [],
+      "contents": "\r\n\r\n          \r\n          \r\n          mfeo\r\n          \r\n          \r\n          Home\r\n          About\r\n          GitHub\r\n          ☰\r\n          \r\n          \r\n      \r\n        \r\n          \r\n            Kristine Berechet\r\n          \r\n          \r\n            \r\n              I am a student specialized in Politics and Sociology\r\n              with Applied Quantitative Methods. I am currently learning\r\n              more about data analysis and coding.\r\n            \r\n            \r\n              I am a student specialized in Politics and Sociology\r\n              with Applied Quantitative Methods. I am currently learning\r\n              more about data analysis and coding.\r\n            \r\n          \r\n\r\n          \r\n            \r\n              \r\n                  \r\n                    \r\n                      GitHub\r\n                    \r\n                  \r\n                \r\n                              \r\n          \r\n\r\n          \r\n            \r\n              \r\n                                \r\n                  \r\n                    GitHub\r\n                  \r\n                \r\n                              \r\n            \r\n          \r\n        \r\n      \r\n    \r\n\r\n    \r\n    \r\n    ",
+      "last_modified": "2026-02-24T09:14:21+00:00"
+    },
+    {
+      "path": "index.html",
+      "title": "mfeo",
+      "description": "Welcome to the website. I hope you enjoy it!\n",
+      "author": [],
+      "contents": "\r\n\r\n\r\n\r\n",
+      "last_modified": "2026-02-24T09:14:24+00:00"
+    }
+  ],
+  "collections": ["posts/posts.json"]
+}
