@@ -1,5 +1,5 @@
 ---
-title: ""
+title: "Assignment 2"
 description: |
   I am exploring elecctoral participatin ad inequaity in the uk. Using ofifcial UK eections data, I cleaned and aggregated constituency-level information, and looked at how cosituency size and turnout pattern vary across England, Scotland, Wales and Northerand Ireland.This helped me understand how differences in consituency size and turnout can relate to unequal influence and participation in the political scene.
  
